@@ -39,7 +39,7 @@ class ExchangeRatesPage extends ConsumerWidget {
                     ],
                   ),
                 )
-          : _buildBody(context, ref, currenciesState.currencies),
+              : _buildBody(context, ref, currenciesState.currencies),
     );
   }
 
@@ -57,9 +57,12 @@ class ExchangeRatesPage extends ConsumerWidget {
         // Selector de moneda
         _buildCurrencySelector(ref, currencies),
 
+        // Tarjetas de tasas compra/venta
+        _buildRateCards(ref, currencies.first.code),
+
         // Gráfico
         Expanded(
-          child: _buildChart(ref),
+          child: _buildChart(ref, currencies.first.code),
         ),
       ],
     );
@@ -97,20 +100,125 @@ class ExchangeRatesPage extends ConsumerWidget {
     );
   }
 
-  Widget _buildChart(WidgetRef ref) {
-    // Por defecto mostramos USD vs CUP
-    final historyState = ref.watch(rateHistoryNotifierProvider('CUP|USD'));
+  Widget _buildRateCards(WidgetRef ref, String currencyCode) {
+    final buyState = ref.watch(currentRateNotifierProvider('CUP|$currencyCode'));
+    final sellState = ref.watch(currentRateNotifierProvider('$currencyCode|CUP'));
 
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: _buildRateCard(
+                  'Compra',
+                  buyState,
+                  Colors.green,
+                  (r) => '1 $currencyCode = ${r?.buyRate.toStringAsFixed(2) ?? '--'} CUP',
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _buildRateCard(
+                  'Venta',
+                  sellState,
+                  Colors.red,
+                  (r) => '1 CUP = ${r?.sellRate.toStringAsFixed(2) ?? '--'} $currencyCode',
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRateCard(
+    String title,
+    dynamic state,
+    Color color,
+    String Function(dynamic) labelBuilder,
+  ) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withOpacity(0.3)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: TextStyle(
+              color: color,
+              fontWeight: FontWeight.bold,
+              fontSize: 14,
+            ),
+          ),
+          const SizedBox(height: 8),
+          state.isLoading
+              ? const CircularProgressIndicator(strokeWidth: 2)
+              : state.error != null
+                  ? Text(
+                      'Error',
+                      style: TextStyle(color: Colors.red, fontSize: 12),
+                    )
+                  : Text(
+                      labelBuilder(state.rate),
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: color,
+                      ),
+                    ),
+          const SizedBox(height: 4),
+          if (state.rate != null && !state.isLoading && state.error == null)
+            Text(
+              'Actualizado: ${_formatTime(state.rate!.recordedAt)}',
+              style: TextStyle(
+                fontSize: 10,
+                color: Colors.grey[600],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  String _formatTime(DateTime dateTime) {
+    return '${dateTime.hour.toString().padLeft(2, '0')}:'
+        '${dateTime.minute.toString().padLeft(2, '0')}:'
+        '${dateTime.second.toString().padLeft(2, '0')}';
+  }
+
+  Widget _buildChart(WidgetRef ref, String currencyCode) {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: historyState.isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : historyState.error != null
-              ? Center(child: Text(historyState.error!))
-              : LineChart(
-                  _buildChartData(historyState.history),
-                ),
+      child: Column(
+        children: [
+          // Selector de tipo de tasa para el gráfico
+          const SizedBox(height: 8),
+          Expanded(
+            child: _buildRateHistoryChart(ref, currencyCode),
+          ),
+        ],
+      ),
     );
+  }
+
+  Widget _buildRateHistoryChart(WidgetRef ref, String currencyCode) {
+    final buyHistoryState = ref.watch(rateHistoryNotifierProvider('CUP|$currencyCode'));
+
+    return buyHistoryState.isLoading
+        ? const Center(child: CircularProgressIndicator())
+        : buyHistoryState.error != null
+            ? Center(child: Text(buyHistoryState.error!))
+            : LineChart(
+                _buildChartData(buyHistoryState.history),
+              );
   }
 
   LineChartData _buildChartData(List<ExchangeRate> history) {
@@ -129,23 +237,37 @@ class ExchangeRatesPage extends ConsumerWidget {
     final sorted = List<ExchangeRate>.from(history)
       ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt));
 
-    final spots = <FlSpot>[];
+    final buySpots = <FlSpot>[];
+    final sellSpots = <FlSpot>[];
     for (int i = 0; i < sorted.length; i++) {
-      spots.add(FlSpot(i.toDouble(), sorted[i].rate.toDouble()));
+      buySpots.add(FlSpot(i.toDouble(), sorted[i].buyRate.toDouble()));
+      sellSpots.add(FlSpot(i.toDouble(), sorted[i].sellRate.toDouble()));
     }
 
     return LineChartData(
       lineBarsData: [
         LineChartBarData(
-          spots: spots,
+          spots: buySpots,
           isCurved: true,
-          color: const Color(0xFF1F6FEB),
+          color: Colors.green,
           barWidth: 3,
           isStrokeCapRound: true,
           dotData: FlDotData(show: true),
           belowBarData: BarAreaData(
             show: true,
-            color: const Color(0xFF1F6FEB).withOpacity(0.3),
+            color: Colors.green.withOpacity(0.3),
+          ),
+        ),
+        LineChartBarData(
+          spots: sellSpots,
+          isCurved: true,
+          color: Colors.red,
+          barWidth: 3,
+          isStrokeCapRound: true,
+          dotData: FlDotData(show: true),
+          belowBarData: BarAreaData(
+            show: true,
+            color: Colors.red.withOpacity(0.3),
           ),
         ),
       ],
@@ -155,7 +277,7 @@ class ExchangeRatesPage extends ConsumerWidget {
             showTitles: true,
             reservedSize: 40,
             getTitlesWidget: (value, meta) {
-              return Text(value.toStringAsFixed(0), style: const TextStyle(fontSize: 10));
+              return Text(value.toStringAsFixed(2), style: const TextStyle(fontSize: 10));
             },
           ),
         ),
@@ -190,7 +312,9 @@ class ExchangeRatesPage extends ConsumerWidget {
               final index = spot.x.toInt();
               if (index >= 0 && index < sorted.length) {
                 return LineTooltipItem(
-                  '${sorted[index].rate.toStringAsFixed(2)}\n${sorted[index].recordedAt.day}/${sorted[index].recordedAt.month}',
+                  'Compra: ${sorted[index].buyRate.toStringAsFixed(2)}\n'
+                  'Venta: ${sorted[index].sellRate.toStringAsFixed(2)}\n'
+                  '${sorted[index].recordedAt.day}/${sorted[index].recordedAt.month}',
                   const TextStyle(color: Colors.white),
                 );
               }

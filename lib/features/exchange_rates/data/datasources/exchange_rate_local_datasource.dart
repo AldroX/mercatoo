@@ -103,13 +103,16 @@ class ExchangeRateLocalDatasource {
       '''INSERT INTO ${ExchangeRatesTable.tableName}
          (${ExchangeRatesTable.id}, ${ExchangeRatesTable.fromCurrencyId},
           ${ExchangeRatesTable.toCurrencyId}, ${ExchangeRatesTable.rate},
+          ${ExchangeRatesTable.buyRate}, ${ExchangeRatesTable.sellRate},
           ${ExchangeRatesTable.recordedAt}, ${ExchangeRatesTable.isCurrent})
-         VALUES (?, ?, ?, ?, ?, ?)''',
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)''',
       [
         rate.id,
         rate.fromCurrencyId,
         rate.toCurrencyId,
         rate.rate,
+        rate.buyRate,
+        rate.sellRate,
         rate.recordedAt,
         rate.isCurrent ? 1 : 0,
       ],

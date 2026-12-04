@@ -35,6 +35,8 @@ class MigrationV1 {
         from_currency_id TEXT NOT NULL,
         to_currency_id TEXT NOT NULL,
         rate TEXT NOT NULL,
+        buy_rate TEXT NOT NULL,
+        sell_rate TEXT NOT NULL,
         recorded_at TEXT NOT NULL,
         is_current INTEGER NOT NULL
       )

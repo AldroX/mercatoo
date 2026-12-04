@@ -1,7 +1,3 @@
-/// Conversores de tipos para Drift/SQLite.
-///
-/// Se encargan de serializar/deserializar tipos complejos (Money, Decimal, UUID, DateTime)
-/// a tipos soportados por SQLite (TEXT, INTEGER, REAL).
 library;
 
 import 'package:drift/drift.dart';

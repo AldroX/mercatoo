@@ -1,7 +1,3 @@
-/// Tablas de base de datos V1 (esquema inicial).
-///
-/// Definiciones de tablas como clases Dart puras (sin codegen de Drift
-/// por ahora; la integración completa con Drift se completará en P01-T02).
 library;
 
 class AppSettingsTable {

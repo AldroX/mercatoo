@@ -1,6 +1,3 @@
-/// Datasource local para operaciones de tasas de cambio.
-///
-/// Usa consultas SQL directas sobre la base de datos Drift/SQLite.
 
 import 'package:mercatto/core/database/app_database.dart';
 import 'package:mercatto/core/database/tables/tables.dart';

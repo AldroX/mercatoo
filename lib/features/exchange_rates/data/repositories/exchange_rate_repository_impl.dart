@@ -1,4 +1,3 @@
-/// Implementación del repositorio de ExchangeRate.
 
 import 'package:mercatto/features/exchange_rates/data/datasources/exchange_rate_local_datasource.dart';
 import 'package:mercatto/features/exchange_rates/data/mappers/currency_mapper.dart';

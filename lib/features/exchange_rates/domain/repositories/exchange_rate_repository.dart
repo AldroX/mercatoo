@@ -1,6 +1,3 @@
-/// Contrato de repositorio de ExchangeRate.
-///
-/// Interfaz de dominio independiente de Drift/Flutter.
 library;
 
 import '../entities/currency.dart';

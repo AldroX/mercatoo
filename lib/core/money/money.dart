@@ -1,6 +1,3 @@
-/// Representación de un importe monetario con su moneda.
-///
-/// Nunca usar `double` para dinero. Siempre usar [Money] con [Decimal].
 library;
 import 'package:decimal/decimal.dart';
 

@@ -1,4 +1,3 @@
-/// Mapper entre CurrencyDto y CurrencyDomain.
 
 import 'package:mercatto/core/money/money.dart';
 import 'package:mercatto/features/exchange_rates/data/dto/currency_dto.dart';

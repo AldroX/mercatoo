@@ -1,4 +1,3 @@
-/// DTO de tasa de cambio para la capa de datos.
 class ExchangeRateDto {
   final String id;
   final String fromCurrencyId;

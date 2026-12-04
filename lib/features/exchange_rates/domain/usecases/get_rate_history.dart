@@ -1,4 +1,3 @@
-/// Caso de uso: obtener historial de tasas de cambio.
 library;
 
 import 'package:mercatto/core/errors/either.dart';

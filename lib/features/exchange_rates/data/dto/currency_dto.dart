@@ -1,4 +1,3 @@
-/// DTO de moneda para la capa de datos.
 class CurrencyDto {
   final String id;
   final String code;

@@ -1,4 +1,3 @@
-/// Entidad ExchangeRate para el dominio de exchange_rates.
 library;
 
 import 'package:decimal/decimal.dart';

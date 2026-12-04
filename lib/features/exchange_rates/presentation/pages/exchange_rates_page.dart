@@ -1,4 +1,3 @@
-/// Pantalla de tasas de cambio con gráfico de evolución histórica.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -143,9 +142,9 @@ class ExchangeRatesPage extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -255,7 +254,7 @@ class ExchangeRatesPage extends ConsumerWidget {
           dotData: FlDotData(show: true),
           belowBarData: BarAreaData(
             show: true,
-            color: Colors.green.withOpacity(0.3),
+            color: Colors.green.withValues(alpha: 0.3),
           ),
         ),
         LineChartBarData(
@@ -267,7 +266,7 @@ class ExchangeRatesPage extends ConsumerWidget {
           dotData: FlDotData(show: true),
           belowBarData: BarAreaData(
             show: true,
-            color: Colors.red.withOpacity(0.3),
+            color: Colors.red.withValues(alpha: 0.3),
           ),
         ),
       ],

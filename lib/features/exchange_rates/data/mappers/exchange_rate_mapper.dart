@@ -1,4 +1,3 @@
-/// Mapper entre ExchangeRateDto y ExchangeRate.
 
 import 'package:decimal/decimal.dart';
 import 'package:mercatto/features/exchange_rates/data/dto/exchange_rate_dto.dart';

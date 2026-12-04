@@ -1,4 +1,3 @@
-/// Proveedor de la base de datos para Riverpod.
 library;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';

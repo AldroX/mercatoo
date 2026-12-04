@@ -1,6 +1,3 @@
-/// Configuración de rutas de la aplicación con GoRouter.
-///
-/// Define todas las rutas de navegación de la aplicación.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

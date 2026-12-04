@@ -1,4 +1,3 @@
-/// Caso de uso: obtener todas las monedas.
 library;
 
 import 'package:mercatto/core/errors/either.dart';

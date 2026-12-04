@@ -1,6 +1,3 @@
-/// Widget raíz de la aplicación.
-///
-/// Configura MaterialApp.router con tema, router y proveedores globales.
 library;
 
 import 'package:flutter/material.dart';

@@ -1,4 +1,3 @@
-/// Caso de uso: obtener tasa de cambio actual.
 library;
 
 import 'package:mercatto/core/errors/either.dart';

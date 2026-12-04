@@ -1,6 +1,3 @@
-/// Instancia única de la base de datos Drift/SQLite.
-///
-/// Es la fuente de verdad local (offline-first).
 library;
 
 import 'dart:io';

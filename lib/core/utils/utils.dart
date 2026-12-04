@@ -1,4 +1,3 @@
-/// Utilidades generales sin lógica de negocio.
 class DateUtils {
   /// Inicio del día (00:00:00.000).
   static DateTime startOfDay(DateTime date) =>

@@ -1,4 +1,3 @@
-/// Proveedores globales de la aplicación.
 library;
 
 import 'package:flutter/material.dart';

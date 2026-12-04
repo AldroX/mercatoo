@@ -1,6 +1,3 @@
-/// Unidad de medida para productos.
-///
-/// Soporta conversión solo dentro de la misma familia (mass, volume, count).
 library;
 import 'package:decimal/decimal.dart';
 

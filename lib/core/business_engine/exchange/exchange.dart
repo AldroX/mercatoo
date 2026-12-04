@@ -1,0 +1,60 @@
+/// Convertidor de monedas usando tasas de cambio.
+///
+/// Cálculos de conversión monetaria puros, testeables sin Flutter ni base de datos.
+
+import 'package:decimal/decimal.dart';
+import 'package:mercatto/core/money/money.dart';
+
+/// Convierte entre monedas usando una tasa dada.
+class CurrencyConverter {
+  /// Convierte un importe de una moneda a otra.
+  /// `rate` significa: 1 unidad de `from` = `rate` unidades de `to`.
+  Money convert(Money amount, Currency targetCurrency, Decimal rate) {
+    return amount.convert(rate, targetCurrency);
+  }
+
+  /// Aplica la regla de precio CUP: priceUSD × (usdToCupRate + cupSurcharge).
+  /// El surcharge se añade a la tasa, no al monto resultante.
+  Money usdToCup({
+    required Money usdAmount,
+    required Decimal usdToCupRate,
+    required Decimal cupSurcharge,
+  }) {
+    if (usdAmount.currency.code != 'USD') {
+      throw ArgumentError('El monto de entrada debe estar en USD');
+    }
+    final effectiveRate = usdToCupRate + cupSurcharge;
+    return usdAmount.convert(effectiveRate, Currency.cup);
+  }
+}
+
+/// Resolvedor de tasas de cambio actuales.
+///
+/// Busca la tasa actual (is_current = true) para un par de monedas.
+class ExchangeRateResolver {
+  /// Resuelve la tasa actual para un par (from → to).
+  /// Retorna null si no existe tasa registrada.
+  Decimal? resolveCurrentRate({
+    required String fromCurrencyId,
+    required String toCurrencyId,
+    required List<Map<String, dynamic>> rates,
+  }) {
+    final current = rates.where((r) {
+      return r['from_currency_id'] == fromCurrencyId &&
+          r['to_currency_id'] == toCurrencyId &&
+          r['is_current'] == true;
+    });
+
+    if (current.isEmpty) return null;
+
+    return Decimal.parse(current.first['rate'].toString());
+  }
+
+  /// Resuelve la tasa inversa (to → from) a partir de la directa.
+  Decimal? resolveInverseRate({
+    required Decimal directRate,
+  }) {
+    if (directRate == Decimal.zero) return null;
+    return (Decimal.one / directRate) as Decimal?;
+  }
+}

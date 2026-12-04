@@ -1,4 +1,5 @@
 /// Tema de la aplicación (Material 3).
+library;
 
 import 'package:flutter/material.dart';
 

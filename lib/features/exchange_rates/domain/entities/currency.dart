@@ -1,4 +1,5 @@
 /// Entidad Currency para el dominio de exchange_rates.
+library;
 
 import 'package:mercatto/core/money/money.dart';
 

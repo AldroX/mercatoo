@@ -3,6 +3,7 @@
 /// Cada [Failure] tiene un [code] único y un [message] legible para el usuario.
 /// [Either] se usa para devolver resultados de operaciones que pueden fallar
 /// sin usar excepciones.
+library;
 
 /// Clase base para todos los errores controlados de la aplicación.
 class Failure {

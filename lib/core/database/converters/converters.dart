@@ -2,6 +2,7 @@
 ///
 /// Se encargan de serializar/deserializar tipos complejos (Money, Decimal, UUID, DateTime)
 /// a tipos soportados por SQLite (TEXT, INTEGER, REAL).
+library;
 
 import 'package:drift/drift.dart';
 import 'package:mercatto/core/money/money.dart';

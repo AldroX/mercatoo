@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mercatto/features/exchange_rates/presentation/pages/exchange_rates_page.dart';
 
 /// Proveedor del router de la aplicación.
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -19,7 +20,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/exchange-rates',
         name: 'exchangeRates',
-        builder: (context, state) => const ExchangeRatesPlaceholder(),
+        builder: (context, state) => const ExchangeRatesPage(),
       ),
     ],
     errorBuilder: (context, state) => const Scaffold(
@@ -36,18 +37,6 @@ class DashboardPlaceholder extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Scaffold(
       body: Center(child: Text('Dashboard - Próximamente')),
-    );
-  }
-}
-
-/// Pantalla de placeholder para tasas de cambio.
-class ExchangeRatesPlaceholder extends StatelessWidget {
-  const ExchangeRatesPlaceholder({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: Text('Tasas de cambio - Próximamente')),
     );
   }
 }

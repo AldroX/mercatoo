@@ -1,6 +1,7 @@
 /// Migración V1 del esquema de base de datos.
 ///
 /// Define el esquema inicial de tablas para la base de datos local.
+library;
 
 class MigrationV1 {
   /// Versión del esquema.

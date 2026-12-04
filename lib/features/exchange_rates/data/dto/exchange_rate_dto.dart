@@ -4,6 +4,8 @@ class ExchangeRateDto {
   final String fromCurrencyId;
   final String toCurrencyId;
   final String rate;
+  final String buyRate;
+  final String sellRate;
   final String recordedAt;
   final bool isCurrent;
 
@@ -12,6 +14,8 @@ class ExchangeRateDto {
     required this.fromCurrencyId,
     required this.toCurrencyId,
     required this.rate,
+    required this.buyRate,
+    required this.sellRate,
     required this.recordedAt,
     required this.isCurrent,
   });
@@ -22,6 +26,8 @@ class ExchangeRateDto {
     fromCurrencyId: map['from_currency_id'] as String,
     toCurrencyId: map['to_currency_id'] as String,
     rate: map['rate'] as String,
+    buyRate: map['buy_rate'] as String,
+    sellRate: map['sell_rate'] as String,
     recordedAt: map['recorded_at'] as String,
     isCurrent: map['is_current'] == 1,
   );
@@ -32,6 +38,8 @@ class ExchangeRateDto {
     'from_currency_id': fromCurrencyId,
     'to_currency_id': toCurrencyId,
     'rate': rate,
+    'buy_rate': buyRate,
+    'sell_rate': sellRate,
     'recorded_at': recordedAt,
     'is_current': isCurrent ? 1 : 0,
   };

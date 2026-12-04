@@ -34,6 +34,8 @@ void main() {
         fromCurrencyId: 'USDT',
         toCurrencyId: 'CUP',
         rate: '121.00',
+        buyRate: '120.50',
+        sellRate: '121.50',
         recordedAt: '2026-12-04T12:00:00.000Z',
         isCurrent: true,
       );
@@ -45,6 +47,8 @@ void main() {
       expect(roundtrip.fromCurrencyId, equals(original.fromCurrencyId));
       expect(roundtrip.toCurrencyId, equals(original.toCurrencyId));
       expect(Decimal.parse(roundtrip.rate), equals(Decimal.parse(original.rate)));
+      expect(Decimal.parse(roundtrip.buyRate), equals(Decimal.parse(original.buyRate)));
+      expect(Decimal.parse(roundtrip.sellRate), equals(Decimal.parse(original.sellRate)));
       expect(roundtrip.recordedAt, equals(original.recordedAt));
       expect(roundtrip.isCurrent, equals(original.isCurrent));
     });

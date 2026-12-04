@@ -17,6 +17,8 @@ void main() {
       fromCurrencyId: 'USD',
       toCurrencyId: 'CUP',
       rate: '0',
+      buyRate: '0',
+      sellRate: '0',
       recordedAt: '2026-01-01T00:00:00.000Z',
       isCurrent: false,
     ));
@@ -63,6 +65,8 @@ void main() {
       final rate = ExchangeRate(
         id: 'r1', fromCurrencyId: 'USD', toCurrencyId: 'CUP',
         rate: Decimal.parse('120.50'),
+        buyRate: Decimal.parse('120.00'),
+        sellRate: Decimal.parse('121.00'),
         recordedAt: DateTime(2026, 12, 4, 10, 0, 0),
         isCurrent: true,
       );

@@ -11,6 +11,8 @@ class ExchangeRateMapper {
     fromCurrencyId: dto.fromCurrencyId,
     toCurrencyId: dto.toCurrencyId,
     rate: Decimal.parse(dto.rate),
+    buyRate: Decimal.parse(dto.buyRate),
+    sellRate: Decimal.parse(dto.sellRate),
     recordedAt: DateTime.parse(dto.recordedAt),
     isCurrent: dto.isCurrent,
   );
@@ -21,6 +23,8 @@ class ExchangeRateMapper {
     fromCurrencyId: domain.fromCurrencyId,
     toCurrencyId: domain.toCurrencyId,
     rate: domain.rate.toString(),
+    buyRate: domain.buyRate.toString(),
+    sellRate: domain.sellRate.toString(),
     recordedAt: domain.recordedAt.toIso8601String(),
     isCurrent: domain.isCurrent,
   );

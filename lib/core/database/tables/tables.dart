@@ -30,6 +30,8 @@ class ExchangeRatesTable {
   static const String fromCurrencyId = 'from_currency_id';
   static const String toCurrencyId = 'to_currency_id';
   static const String rate = 'rate';
+  static const String buyRate = 'buy_rate';
+  static const String sellRate = 'sell_rate';
   static const String recordedAt = 'recorded_at';
   static const String isCurrent = 'is_current';
 }

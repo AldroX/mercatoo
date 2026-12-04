@@ -1,6 +1,7 @@
 /// Convertidor de monedas usando tasas de cambio.
 ///
 /// Cálculos de conversión monetaria puros, testeables sin Flutter ni base de datos.
+library;
 
 import 'package:decimal/decimal.dart';
 import 'package:mercatto/core/money/money.dart';

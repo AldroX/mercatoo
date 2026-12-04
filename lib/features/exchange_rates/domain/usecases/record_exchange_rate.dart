@@ -1,4 +1,5 @@
 /// Caso de uso: registrar nueva tasa de cambio.
+library;
 
 import 'package:mercatto/core/errors/either.dart';
 import '../repositories/exchange_rate_repository.dart';

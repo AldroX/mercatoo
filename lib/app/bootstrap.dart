@@ -1,6 +1,7 @@
 /// Inicialización global de la aplicación.
 ///
 /// Configura Drift, secure storage, logging, manejo de errores y proveedores globales.
+library;
 
 import 'dart:io';
 import 'package:flutter/foundation.dart';

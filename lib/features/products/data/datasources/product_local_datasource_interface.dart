@@ -1,6 +1,7 @@
 import 'package:mercatto/features/products/data/dto/category_dto.dart';
 import 'package:mercatto/features/products/data/dto/product_dto.dart';
 import 'package:mercatto/features/products/data/dto/product_image_dto.dart';
+import 'package:mercatto/features/products/data/dto/price_history_dto.dart';
 
 abstract class ProductLocalDatasourceInterface {
   Future<List<CategoryDto>> getCategories({String? parentId});
@@ -20,4 +21,7 @@ abstract class ProductLocalDatasourceInterface {
   Future<List<ProductImageDto>> getProductImages(String productId);
   Future<void> insertProductImage(ProductImageDto image);
   Future<void> deleteProductImage(String id);
+  Future<List<PriceHistoryDto>> getPriceHistory(String productId);
+  Future<String> insertPriceHistory(PriceHistoryDto priceHistory);
+  Future<PriceHistoryDto?> getCurrentPrice(String productId);
 }

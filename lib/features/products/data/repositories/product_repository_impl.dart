@@ -3,10 +3,12 @@
 library;
 
 import 'package:mercatto/features/products/data/datasources/product_local_datasource.dart';
+import 'package:mercatto/features/products/data/mappers/price_history_mapper.dart';
 import 'package:mercatto/features/products/data/mappers/product_image_mapper.dart';
 import 'package:mercatto/features/products/data/mappers/product_mapper.dart';
 import 'package:mercatto/features/products/domain/entities/product.dart';
 import 'package:mercatto/features/products/domain/entities/product_image.dart';
+import 'package:mercatto/features/products/domain/entities/price_history.dart';
 import 'package:mercatto/features/products/domain/repositories/product_repository.dart';
 
 class ProductRepositoryImpl implements ProductRepository {
@@ -73,5 +75,28 @@ class ProductRepositoryImpl implements ProductRepository {
   @override
   Future<void> deleteProductImage(String id) async {
     await _datasource.deleteProductImage(id);
+  }
+
+  // --- Price History ---
+
+  @override
+  Future<List<PriceHistory>> getPriceHistory(String productId) async {
+    final dtos = await _datasource.getPriceHistory(productId);
+    return dtos.map((dto) => PriceHistoryMapper.toDomain(dto)).toList();
+  }
+
+  @override
+  Future<String> insertPriceHistory(PriceHistory priceHistory) async {
+    final dto = PriceHistoryMapper.toDto(priceHistory);
+    return _datasource.insertPriceHistory(dto);
+  }
+
+  @override
+  Future<PriceHistory?> getCurrentPrice(String productId) async {
+    final dto = await _datasource.getCurrentPrice(productId);
+    if (dto == null) {
+      return null;
+    }
+    return PriceHistoryMapper.toDomain(dto);
   }
 }

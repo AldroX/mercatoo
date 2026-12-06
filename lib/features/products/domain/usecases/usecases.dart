@@ -6,6 +6,7 @@ import 'package:mercatto/core/errors/either.dart';
 import '../entities/category.dart';
 import '../entities/product.dart';
 import '../entities/product_image.dart';
+import '../entities/price_history.dart';
 import '../repositories/category_repository.dart';
 import '../repositories/product_repository.dart';
 
@@ -223,6 +224,24 @@ class DeleteProductImage {
       return right(null);
     } catch (e) {
       return left(Failure.database(message: 'Error eliminando imagen: $e'));
+    }
+  }
+}
+
+/// Caso de uso: obtener historial de precios de un producto.
+class GetProductPriceHistory {
+  final ProductRepository repository;
+
+  GetProductPriceHistory(this.repository);
+
+  Future<Either<Failure, List<PriceHistory>>> call(String productId) async {
+    try {
+      final history = await repository.getPriceHistory(productId);
+      return right(history);
+    } catch (e) {
+      return left(
+        Failure.database(message: 'Error obteniendo historial de precios: $e'),
+      );
     }
   }
 }

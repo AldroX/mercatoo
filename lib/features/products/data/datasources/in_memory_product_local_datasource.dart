@@ -4,6 +4,7 @@ library;
 import 'package:mercatto/features/products/data/dto/category_dto.dart';
 import 'package:mercatto/features/products/data/dto/product_dto.dart';
 import 'package:mercatto/features/products/data/dto/product_image_dto.dart';
+import 'package:mercatto/features/products/data/dto/price_history_dto.dart';
 import 'package:mercatto/features/products/data/datasources/exchange_rate_local_datasource_interface.dart';
 import 'package:mercatto/features/products/data/datasources/product_local_datasource_interface.dart';
 import 'package:mercatto/features/products/data/dtos/currency_dto.dart';
@@ -16,6 +17,7 @@ class InMemoryProductLocalDatasource
   final List<CategoryDto> _categories = [];
   final List<ProductDto> _products = [];
   final List<ProductImageDto> _images = [];
+  final List<PriceHistoryDto> _priceHistory = [];
 
   @override
   Future<List<CurrencyDto>> getCurrencies() async {
@@ -170,5 +172,48 @@ class InMemoryProductLocalDatasource
   @override
   Future<void> deleteProductImage(String id) async {
     _images.removeWhere((i) => i.id == id);
+  }
+
+  // --- Price History ---
+
+  @override
+  Future<List<PriceHistoryDto>> getPriceHistory(String productId) async {
+    return _priceHistory
+        .where((p) => p.productId == productId)
+        .toList()
+      ..sort((a, b) => b.date.compareTo(a.date));
+  }
+
+  @override
+  Future<String> insertPriceHistory(PriceHistoryDto priceHistory) async {
+    if (priceHistory.isCurrent) {
+      for (final item in _priceHistory) {
+        if (item.productId == priceHistory.productId && item.isCurrent) {
+          final index = _priceHistory.indexWhere(
+            (p) => p.productId == priceHistory.productId && p.isCurrent,
+          );
+          if (index != -1) {
+            _priceHistory[index] = PriceHistoryDto(
+              id: item.id,
+              productId: item.productId,
+              commerceName: item.commerceName,
+              purchasePrice: item.purchasePrice,
+              date: item.date,
+              isCurrent: false,
+            );
+          }
+        }
+      }
+    }
+    _priceHistory.add(priceHistory);
+    return priceHistory.id;
+  }
+
+  @override
+  Future<PriceHistoryDto?> getCurrentPrice(String productId) async {
+    final current = _priceHistory.where(
+      (p) => p.productId == productId && p.isCurrent,
+    );
+    return current.isNotEmpty ? current.first : null;
   }
 }

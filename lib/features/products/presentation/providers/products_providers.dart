@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mercatto/core/errors/either.dart';
 import 'package:mercatto/features/products/data/datasources/product_local_datasource.dart';
 import 'package:mercatto/features/products/domain/entities/category.dart';
+import 'package:mercatto/features/products/domain/entities/price_history.dart';
 import 'package:mercatto/features/products/domain/entities/product.dart';
 import 'package:mercatto/features/products/domain/repositories/category_repository.dart';
 import 'package:mercatto/features/products/domain/repositories/product_repository.dart';
@@ -115,6 +116,12 @@ final addProductImageProvider = Provider<AddProductImage>((ref) {
 final deleteProductImageProvider = Provider<DeleteProductImage>((ref) {
   final repo = ref.watch(productRepositoryProvider);
   return DeleteProductImage(repo);
+});
+
+/// Proveedor del caso de uso GetProductPriceHistory.
+final getProductPriceHistoryProvider = Provider<GetProductPriceHistory>((ref) {
+  final repo = ref.watch(productRepositoryProvider);
+  return GetProductPriceHistory(repo);
 });
 
 /// Estado de las categorías.
@@ -227,4 +234,58 @@ final productsNotifierProvider =
     StateNotifierProvider<ProductsNotifier, ProductsState>((ref) {
       final useCase = ref.watch(getProductsProvider);
       return ProductsNotifier(useCase);
+    });
+
+/// Estado del historial de precios.
+class PriceHistoryState {
+  final List<PriceHistory> history;
+  final bool isLoading;
+  final String? error;
+
+  const PriceHistoryState({
+    this.history = const [],
+    this.isLoading = false,
+    this.error,
+  });
+
+  PriceHistoryState copyWith({
+    List<PriceHistory>? history,
+    bool? isLoading,
+    String? error,
+  }) {
+    return PriceHistoryState(
+      history: history ?? this.history,
+      isLoading: isLoading ?? this.isLoading,
+      error: error,
+    );
+  }
+}
+
+/// Notificador del historial de precios.
+class PriceHistoryNotifier extends StateNotifier<PriceHistoryState> {
+  final GetProductPriceHistory _getProductPriceHistory;
+
+  PriceHistoryNotifier(this._getProductPriceHistory) : super(const PriceHistoryState());
+
+  Future<void> load(String productId) async {
+    state = state.copyWith(isLoading: true, error: null);
+    try {
+      final result = await _getProductPriceHistory(productId);
+      result.fold(
+        (failure) =>
+            state = state.copyWith(isLoading: false, error: failure.message),
+        (history) =>
+            state = state.copyWith(isLoading: false, history: history),
+      );
+    } catch (e) {
+      state = state.copyWith(isLoading: false, error: e.toString());
+    }
+  }
+}
+
+/// Proveedor del notificador del historial de precios.
+final priceHistoryNotifierProvider =
+    StateNotifierProvider<PriceHistoryNotifier, PriceHistoryState>((ref) {
+      final useCase = ref.watch(getProductPriceHistoryProvider);
+      return PriceHistoryNotifier(useCase);
     });

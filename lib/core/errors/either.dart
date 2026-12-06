@@ -7,6 +7,9 @@ class Failure {
 
   const Failure({required this.code, required this.message});
 
+  /// Crea un Failure de base de datos.
+  const Failure.database({required this.message}) : code = 'DATABASE_ERROR';
+
   @override
   String toString() => 'Failure($code: $message)';
 }

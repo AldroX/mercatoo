@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mercatto/features/exchange_rates/presentation/pages/exchange_rates_page.dart';
-import 'package:mercatto/features/products/presentation/pages/products_page.dart';
+import 'package:mercatto/features/suppliers/presentation/pages/suppliers_page.dart';
 
 /// Proveedor del router de la aplicación.
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -20,11 +20,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/exchange-rates',
         name: 'exchangeRates',
         builder: (context, state) => const ExchangeRatesPage(),
-      ),
-      GoRoute(
-        path: '/products',
-        name: 'products',
-        builder: (context, state) => const ProductsPage(),
       ),
     ],
     errorBuilder: (context, state) => const Scaffold(

@@ -1,5 +1,5 @@
 /// DTO de Producto para la capa de datos.
-import 'package:decimal/decimal.dart';
+library;
 
 class ProductDto {
   final String id;

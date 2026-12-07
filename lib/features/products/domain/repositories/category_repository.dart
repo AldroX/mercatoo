@@ -1,6 +1,6 @@
 /// Contrato de repositorio de Categoría.
+library;
 
-import 'package:mercatto/core/errors/either.dart';
 import '../entities/category.dart';
 
 abstract class CategoryRepository {

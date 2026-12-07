@@ -1,7 +1,7 @@
 /// Implementación del repositorio de categorías.
+library;
 
 import 'package:mercatto/features/products/data/datasources/product_local_datasource.dart';
-import 'package:mercatto/features/products/data/dto/category_dto.dart';
 import 'package:mercatto/features/products/data/mappers/category_mapper.dart';
 import 'package:mercatto/features/products/domain/entities/category.dart';
 import 'package:mercatto/features/products/domain/repositories/category_repository.dart';

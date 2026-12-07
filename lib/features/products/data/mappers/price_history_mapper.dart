@@ -1,4 +1,5 @@
 /// Mapper entre PriceHistoryDto y PriceHistory.
+library;
 
 import 'package:decimal/decimal.dart';
 

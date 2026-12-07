@@ -1,4 +1,5 @@
 /// Mapper entre ProductImageDto y ProductImage.
+library;
 
 import 'package:mercatto/features/products/data/dto/product_image_dto.dart';
 import 'package:mercatto/features/products/domain/entities/product_image.dart';

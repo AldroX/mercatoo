@@ -1,4 +1,5 @@
 /// Historial de precios de compra de un producto por comercio.
+library;
 import 'package:decimal/decimal.dart';
 
 class PriceHistory {

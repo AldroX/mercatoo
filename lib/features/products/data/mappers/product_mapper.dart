@@ -1,4 +1,5 @@
 /// Mapper entre ProductDto y Product.
+library;
 
 import 'package:decimal/decimal.dart';
 

@@ -1,4 +1,5 @@
 /// Entidad Product con referencia a categoría y unidad.
+library;
 
 import 'package:decimal/decimal.dart';
 

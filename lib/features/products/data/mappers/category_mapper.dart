@@ -1,4 +1,5 @@
 /// Mapper entre CategoryDto y Category.
+library;
 
 import 'package:mercatto/features/products/data/dto/category_dto.dart';
 import 'package:mercatto/features/products/domain/entities/category.dart';

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mercatto/features/combos/presentation/pages/combos_page.dart';
 import 'package:mercatto/features/exchange_rates/presentation/pages/exchange_rates_page.dart';
+import 'package:mercatto/features/inventory/presentation/pages/stock_page.dart';
 import 'package:mercatto/features/suppliers/presentation/pages/suppliers_page.dart';
 
 /// Proveedor del router de la aplicación.
@@ -27,6 +28,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/combos',
         name: 'combos',
         builder: (context, state) => const CombosPage(),
+      ),
+      GoRoute(
+        path: '/stock',
+        name: 'stock',
+        builder: (context, state) => const StockPage(),
       ),
     ],
     errorBuilder: (context, state) => const Scaffold(

@@ -2,6 +2,7 @@
 
 library;
 
+import 'package:mercatto/features/combos/data/dto/combo_cost_snapshot_dto.dart';
 import 'package:mercatto/features/combos/data/dto/combo_dto.dart';
 import 'package:mercatto/features/combos/data/dto/combo_item_dto.dart';
 import 'package:mercatto/features/combos/data/datasources/combo_local_datasource_interface.dart';
@@ -9,6 +10,8 @@ import 'package:mercatto/features/combos/data/datasources/combo_local_datasource
 class ComboLocalDatasource implements ComboLocalDatasourceInterface {
   final List<ComboDto> _combos = [];
   final List<ComboItemDto> _items = [];
+  final List<ComboCostSnapshotDto> _costSnapshots = [];
+  final List<ComboItemCostSnapshotDto> _itemCostSnapshots = [];
 
   @override
   Future<List<ComboDto>> getAllCombos() async {
@@ -39,6 +42,8 @@ class ComboLocalDatasource implements ComboLocalDatasourceInterface {
   Future<void> deleteCombo(String id) async {
     _combos.removeWhere((c) => c.id == id);
     _items.removeWhere((i) => i.comboId == id);
+    _costSnapshots.removeWhere((s) => s.comboId == id);
+    _itemCostSnapshots.removeWhere((i) => _costSnapshots.any((s) => s.id == i.comboCostSnapshotId && s.comboId == id));
   }
 
   @override
@@ -63,5 +68,36 @@ class ComboLocalDatasource implements ComboLocalDatasourceInterface {
   @override
   Future<void> deleteComboItem(String id) async {
     _items.removeWhere((i) => i.id == id);
+  }
+
+  // --- Costos con tasas del día ---
+
+  @override
+  Future<String> insertComboCostSnapshot(ComboCostSnapshotDto snapshot) async {
+    _costSnapshots.add(snapshot);
+    return snapshot.id;
+  }
+
+  @override
+  Future<List<ComboCostSnapshotDto>> getComboCostSnapshots(String comboId) async {
+    return _costSnapshots.where((s) => s.comboId == comboId).toList()
+      ..sort((a, b) => b.calculatedAt.compareTo(a.calculatedAt));
+  }
+
+  @override
+  Future<ComboCostSnapshotDto?> getLatestComboCostSnapshot(String comboId) async {
+    final found = _costSnapshots.where((s) => s.comboId == comboId);
+    return found.isNotEmpty ? found.first : null;
+  }
+
+  @override
+  Future<List<ComboItemCostSnapshotDto>> getComboItemCostSnapshots(String comboCostSnapshotId) async {
+    return _itemCostSnapshots.where((i) => i.comboCostSnapshotId == comboCostSnapshotId).toList();
+  }
+
+  @override
+  Future<String> insertComboItemCostSnapshot(ComboItemCostSnapshotDto item) async {
+    _itemCostSnapshots.add(item);
+    return item.id;
   }
 }

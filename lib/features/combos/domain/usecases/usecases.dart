@@ -5,6 +5,7 @@ library;
 import 'package:decimal/decimal.dart';
 import 'package:mercatto/core/errors/either.dart';
 import '../entities/combo.dart';
+import '../entities/combo_cost_snapshot.dart';
 import '../entities/combo_item.dart';
 import '../repositories/combo_repository.dart';
 
@@ -206,6 +207,73 @@ class SetComboDefaultProfitMargin {
       return right(null);
     } catch (e) {
       return left(Failure.database(message: 'Error configurando ganancia: $e'));
+    }
+  }
+}
+
+/// Caso de uso: calcular costo del combo con una tasa de cambio específica.
+class CalculateComboCostWithExchangeRate {
+  final ComboRepository repository;
+
+  CalculateComboCostWithExchangeRate(this.repository);
+
+  Future<Either<Failure, ComboCostSnapshot>> call(
+    String comboId,
+    String exchangeRateId,
+  ) async {
+    try {
+      final result = await repository.calculateComboCostWithExchangeRate(comboId, exchangeRateId);
+      return right(result);
+    } catch (e) {
+      return left(Failure.database(message: 'Error calculando costo con tasa: $e'));
+    }
+  }
+}
+
+/// Caso de uso: guardar un snapshot de costo de combo.
+class SaveComboCostSnapshot {
+  final ComboRepository repository;
+
+  SaveComboCostSnapshot(this.repository);
+
+  Future<Either<Failure, String>> call(ComboCostSnapshot snapshot) async {
+    try {
+      final id = await repository.saveComboCostSnapshot(snapshot);
+      return right(id);
+    } catch (e) {
+      return left(Failure.database(message: 'Error guardando snapshot de costo: $e'));
+    }
+  }
+}
+
+/// Caso de uso: obtener snapshots de costo de un combo.
+class GetComboCostSnapshots {
+  final ComboRepository repository;
+
+  GetComboCostSnapshots(this.repository);
+
+  Future<Either<Failure, List<ComboCostSnapshot>>> call(String comboId) async {
+    try {
+      final snapshots = await repository.getComboCostSnapshots(comboId);
+      return right(snapshots);
+    } catch (e) {
+      return left(Failure.database(message: 'Error obteniendo snapshots de costo: $e'));
+    }
+  }
+}
+
+/// Caso de uso: obtener el snapshot de costo más reciente de un combo.
+class GetLatestComboCostSnapshot {
+  final ComboRepository repository;
+
+  GetLatestComboCostSnapshot(this.repository);
+
+  Future<Either<Failure, ComboCostSnapshot?>> call(String comboId) async {
+    try {
+      final snapshot = await repository.getLatestComboCostSnapshot(comboId);
+      return right(snapshot);
+    } catch (e) {
+      return left(Failure.database(message: 'Error obteniendo snapshot de costo: $e'));
     }
   }
 }

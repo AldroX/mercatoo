@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mercatto/core/errors/either.dart';
 import 'package:mercatto/features/combos/data/datasources/combo_local_datasource.dart';
 import 'package:mercatto/features/combos/domain/entities/combo.dart';
+import 'package:mercatto/features/combos/domain/entities/combo_cost_snapshot.dart';
 import 'package:mercatto/features/combos/domain/entities/combo_item.dart';
 import 'package:mercatto/features/combos/domain/repositories/combo_repository.dart';
 import 'package:mercatto/features/combos/domain/usecases/usecases.dart';
@@ -71,6 +72,26 @@ final setComboDefaultProfitMarginProvider =
   return SetComboDefaultProfitMargin(ref.watch(comboRepositoryProvider));
 });
 
+final calculateComboCostWithExchangeRateProvider =
+    Provider<CalculateComboCostWithExchangeRate>((ref) {
+  return CalculateComboCostWithExchangeRate(ref.watch(comboRepositoryProvider));
+});
+
+final saveComboCostSnapshotProvider =
+    Provider<SaveComboCostSnapshot>((ref) {
+  return SaveComboCostSnapshot(ref.watch(comboRepositoryProvider));
+});
+
+final getComboCostSnapshotsProvider =
+    Provider<GetComboCostSnapshots>((ref) {
+  return GetComboCostSnapshots(ref.watch(comboRepositoryProvider));
+});
+
+final getLatestComboCostSnapshotProvider =
+    Provider<GetLatestComboCostSnapshot>((ref) {
+  return GetLatestComboCostSnapshot(ref.watch(comboRepositoryProvider));
+});
+
 /// Resultado asincrónico para calcular totales de un combo.
 final comboTotalsProvider =
     FutureProvider.family<ComboCalculationResult, String>((ref, comboId) async {
@@ -78,6 +99,38 @@ final comboTotalsProvider =
       final result = await useCase(comboId);
       return result.fold(
         (failure) => throw Exception(failure.message),
+        (result) => result,
+      );
+    });
+
+/// Resultado asincrónico para calcular costo de un combo con una tasa específica.
+final comboCostWithRateProvider =
+    FutureProvider.family<ComboCostSnapshot, String>((ref, comboId) async {
+      // Necesitamos el exchangeRateId, por ahora usamos un placeholder
+      // Esto se llamará desde la UI con el exchangeRateId específico
+      throw UnimplementedError(
+        'Usar calculateComboCostWithExchangeRateProvider directamente con exchangeRateId',
+      );
+    });
+
+/// Proveedor para obtener los snapshots de costo de un combo.
+final comboCostSnapshotsProvider =
+    FutureProvider.family<List<ComboCostSnapshot>, String>((ref, comboId) async {
+      final useCase = ref.watch(getComboCostSnapshotsProvider);
+      final result = await useCase(comboId);
+      return result.fold(
+        (failure) => throw Exception(failure.message),
+        (result) => result,
+      );
+    });
+
+/// Proveedor para obtener el snapshot de costo más reciente de un combo.
+final latestComboCostSnapshotProvider =
+    FutureProvider.family<ComboCostSnapshot?, String>((ref, comboId) async {
+      final useCase = ref.watch(getLatestComboCostSnapshotProvider);
+      final result = await useCase(comboId);
+      return result.fold(
+        (failure) => null,
         (result) => result,
       );
     });

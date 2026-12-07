@@ -5,6 +5,7 @@ library;
 import 'package:decimal/decimal.dart';
 
 import 'package:mercatto/features/combos/domain/entities/combo.dart';
+import 'package:mercatto/features/combos/domain/entities/combo_cost_snapshot.dart';
 import 'package:mercatto/features/combos/domain/entities/combo_item.dart';
 
 abstract class ComboRepository {
@@ -18,6 +19,12 @@ abstract class ComboRepository {
   Future<void> updateComboItem(ComboItem item);
   Future<void> deleteComboItem(String id);
   Future<ComboCalculationResult> calculateComboTotals(String comboId);
+
+  // Costos con tasas del día
+  Future<String> saveComboCostSnapshot(ComboCostSnapshot snapshot);
+  Future<List<ComboCostSnapshot>> getComboCostSnapshots(String comboId);
+  Future<ComboCostSnapshot?> getLatestComboCostSnapshot(String comboId);
+  Future<ComboCostSnapshot> calculateComboCostWithExchangeRate(String comboId, String exchangeRateId);
 }
 
 /// Resultado del cálculo de totales de un combo.

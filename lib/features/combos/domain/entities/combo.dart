@@ -12,6 +12,7 @@ class Combo {
   final bool isActive;
   final DateTime createdAt;
   final DateTime? updatedAt;
+  final String? exchangeRateId; // Tasa del día aplicada al crear el combo
 
   Combo({
     required this.id,
@@ -21,6 +22,7 @@ class Combo {
     this.isActive = true,
     required this.createdAt,
     this.updatedAt,
+    this.exchangeRateId,
   });
 
   @override

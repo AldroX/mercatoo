@@ -15,6 +15,9 @@ class ProductMapper {
     isBasic: dto.isBasic,
     stockMin: Decimal.parse(dto.stockMin),
     minProfitPct: dto.minProfitPct != null ? Decimal.parse(dto.minProfitPct!) : null,
+    baseCostPrice: dto.baseCostPrice != null ? Decimal.parse(dto.baseCostPrice!) : null,
+    costSelectionCriteria: dto.costSelectionCriteria,
+    costReferenceSupplierId: dto.costReferenceSupplierId,
   );
 
   static ProductDto toDto(Product domain) => ProductDto(
@@ -25,5 +28,8 @@ class ProductMapper {
     isBasic: domain.isBasic,
     stockMin: domain.stockMin.toString(),
     minProfitPct: domain.minProfitPct?.toString(),
+    baseCostPrice: domain.baseCostPrice?.toString(),
+    costSelectionCriteria: domain.costSelectionCriteria,
+    costReferenceSupplierId: domain.costReferenceSupplierId,
   );
 }

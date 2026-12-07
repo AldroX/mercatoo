@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mercatto/features/combos/presentation/pages/combos_page.dart';
 import 'package:mercatto/features/exchange_rates/presentation/pages/exchange_rates_page.dart';
 import 'package:mercatto/features/inventory/presentation/pages/stock_page.dart';
+import 'package:mercatto/features/product_cost_base/presentation/pages/product_cost_base_page.dart';
 import 'package:mercatto/features/suppliers/presentation/pages/suppliers_page.dart';
 
 /// Proveedor del router de la aplicación.
@@ -33,6 +34,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/stock',
         name: 'stock',
         builder: (context, state) => const StockPage(),
+      ),
+      GoRoute(
+        path: '/product-cost-base/:productId',
+        name: 'productCostBase',
+        builder: (context, state) => ProductCostBasePage(
+          productId: state.pathParameters['productId']!,
+          productName: state.uri.queryParameters['productName'] ?? 'Producto',
+        ),
       ),
     ],
     errorBuilder: (context, state) => const Scaffold(
